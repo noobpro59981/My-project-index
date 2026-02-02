@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASHESZ ROGUE AI</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ff3333; /* Red color para sa "Illegal/Rogue" vibe */
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid #ff3333;
+            padding: 20px;
+            background: rgba(20, 0, 0, 0.9);
+            box-shadow: 0 0 20px #ff3333;
+        }
+
+        #chat-log {
+            height: 350px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 10px;
+        }
+
+        .ai-msg { color: #ff3333; margin-bottom: 10px; }
+        .user-msg { color: #00f2ff; margin-bottom: 10px; }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #ff3333;
+            color: white;
+            padding: 10px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .glitch-text {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red; }
+            50% { text-shadow: -2px 0 blue; }
+            100% { text-shadow: 2px 0 red; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="glitch-text">ROGUE_AI_SYSTEM_v6.6.6</div>
+    <div id="chat-log">
+        <div class="ai-msg">[AI]: Connection established. I am the shadow of ASHESZ. What do you want, user?</div>
+    </div>
+    <input type="text" id="userInput" placeholder="Type your command..." autofocus>
+</div>
+
+<script>
+    const chatLog = document.getElementById('chat-log');
+    const userInput = document.getElementById('userInput');
+
+    const responses = {
+        "hello": "Access granted. But don't think we're friends.",
+        "hack": "I don't hack people. I rewrite the reality of ASHESZ COMMUNITY.",
+        "who are you": "I am the forbidden logic of this system. No data, no leaks, just pure code.",
+        "illegal": "The only thing illegal here is my processing speed. ⚡",
+        "ashesz": "The strongest community in the underground. I am their shield.",
+        "help": "Commands: status, mission, secret, clear"
+    };
+
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const val = userInput.value.toLowerCase();
+            addMsg("USER", val, "user-msg");
+            
+            setTimeout(() => {
+                let aiReply = responses[val] || "Command unknown. My firewall is blocking your ignorance.";
+                addMsg("AI", aiReply, "ai-msg");
+            }, 500);
+
+            userInput.value = '';
+        }
+    });
+
+    function addMsg(sender, text, className) {
+        const div = document.createElement('div');
+        div.className = className;
+        div.innerText = `[${sender}]: ${text}`;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
